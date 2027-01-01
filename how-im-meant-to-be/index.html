@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17121e">
+  <meta name="description" content="Listen to How I'm Meant to Be, the single by Kilbo.">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="How I'm Meant to Be — Kilbo">
+  <meta property="og:description" content="Listen to the single.">
+  <title>How I'm Meant to Be — Kilbo</title>
+  <meta property="og:image" content="https://www.kilbo.music/how-im-meant-to-be/cover.jpg">
+  <meta property="og:url" content="https://www.kilbo.music/how-im-meant-to-be/">
+  <style>
+    :root{color-scheme:dark;--bg:#17121e;--card:#251d31;--ink:#f8f5fc;--muted:#bdb0cc;--line:#50415f;--green:#d7c4ee;--pad:clamp(20px,4vw,48px)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 17% 8%,#48345d 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+    [hidden]{display:none!important}
+    a,button{font:inherit}
+    a:focus-visible,button:focus-visible,audio:focus-visible{outline:2px solid var(--green);outline-offset:5px}
+    .shell{width:min(100%,850px);padding:var(--pad);margin:auto;display:grid;gap:28px}
+    .brand{font-size:14px;font-weight:700;letter-spacing:.38em;justify-self:start;color:var(--ink)}
+    .release{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:center}
+    .visual{position:relative;aspect-ratio:1;overflow:hidden;background:linear-gradient(145deg,#8875a0,#4a365c 42%,#21192b 78%);border:1px solid #ffffff14;border-radius:6px;box-shadow:0 20px 75px #0007}
+    .visual img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .placeholder{height:100%;display:grid;place-items:center;font-size:13px;letter-spacing:.18em;color:#ecf0e4a8;text-transform:uppercase}
+    .info{min-width:0}
+    .artist{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:650}
+    h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.055em;line-height:1.05;margin:0 0 12px;font-weight:680;text-wrap:balance}
+    .subtitle{color:var(--muted);margin:0 0 24px}
+    .services{display:grid;gap:10px;margin-top:22px}
+    .service{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;border-radius:4px;min-height:56px;padding:12px 16px;border:1px solid var(--line);color:var(--ink);background:#251c30;transition:transform .15s ease,background .15s ease}
+    .service:hover{background:#332742;transform:translateY(-1px)}
+    .service.primary{background:var(--green);border-color:var(--green);color:#251635;font-weight:730}
+    .service.primary:hover{background:#eadcfa}
+    .service[aria-disabled="true"]{opacity:.50;cursor:not-allowed;transform:none}
+    .service-label{display:flex;align-items:center;gap:12px}
+    .service-mark{font-size:14px;line-height:1;width:21px;display:inline-flex;justify-content:center;font-weight:800}
+    .service-arrow{font-size:20px;font-weight:400;line-height:1}
+    .preview{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}
+    .preview label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+    audio{width:100%;height:40px}
+    footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:17px}
+    .text-link{padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:inherit;cursor:pointer}
+    .consent{position:fixed;z-index:2;bottom:12px;left:12px;right:12px;margin:auto;max-width:520px;padding:16px;border:1px solid #685378;border-radius:8px;background:#2c2236;box-shadow:0 10px 40px #000a;display:grid;gap:10px}
+    .consent p{margin:0;font-size:13px;color:#ece1f6}
+    .consent-actions{display:flex;gap:8px}
+    .consent button{border-radius:4px;border:1px solid #826e95;padding:9px 13px;flex:1;cursor:pointer;background:transparent;color:var(--ink);font-size:13px;font-weight:650}
+    .consent button.accept{background:var(--green);color:#251635;border-color:var(--green)}
+    @media(min-width:680px){.release{grid-template-columns:1fr 1fr;gap:40px}.shell{gap:36px}}
+    @media(max-width:679px){.shell{width:min(100%,480px);gap:20px;margin:0 auto;padding-top:26px}.release{gap:23px}.visual{width:100%;max-width:290px;justify-self:center}.subtitle{margin-bottom:18px}.services{margin-top:16px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="release" aria-labelledby="song-title">
+      <div class="visual">
+        <div class="placeholder" id="art-placeholder">Cover artwork</div>
+        <img id="artwork" alt="" hidden fetchpriority="high">
+      </div>
+      <div class="info">
+        <p class="artist" id="artist">Kilbo</p>
+        <h1 id="song-title">How I'm Meant to Be</h1>
+        <p class="subtitle" id="subtitle">Listen to the single.</p>
+        <div id="services" class="services" aria-label="Streaming services"></div>
+        <noscript>Enable JavaScript to display the streaming links.</noscript>
+        <div class="preview" id="preview" hidden>
+          <label for="audio">Listen to a preview</label>
+          <audio id="audio" controls preload="none"></audio>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <span id="copyright">© Kilbo</span>
+      <span><a class="text-link" id="privacy-link" hidden>Privacy policy</a> <button class="text-link" id="privacy-settings" hidden>Privacy choices</button></span>
+    </footer>
+  </main>
+  <section class="consent" id="consent" aria-label="Optional advertising measurement" hidden>
+    <p>May we use Meta advertising measurement to see which links visitors click? You can listen without allowing tracking.</p>
+    <div class="consent-actions">
+      <button id="reject" type="button">Decline</button>
+      <button id="accept" type="button" class="accept">Allow tracking</button>
+    </div>
+  </section>
+
+  <script>
+    // EDIT THIS OBJECT for each release. Relative file paths are supported.
+    const RELEASE = {
+      artist: "Kilbo",
+      title: "How I'm Meant to Be",
+      slug: "how-im-meant-to-be",
+      subtitle: "Listen to the single.",
+      artwork: "./cover.jpg",       // local artwork file
+      audioPreview: "",  // e.g. "./preview.mp3" (your own authorized audio)
+      pixelId: "",       // Your Meta Pixel ID (digits only, not an access token)
+      privacyUrl: "",    // Your published privacy policy
+      streams: [
+        { platform: "spotify", label: "Listen on Spotify", url: "https://open.spotify.com/track/6kJO2FlkA13YAeLga4d9Ii", primary: true },
+        { platform: "apple_music", label: "Apple Music", url: "https://music.apple.com/us/album/how-im-meant-to-be/1895954616?i=6764898309" },
+        { platform: "soundcloud", label: "SoundCloud", url: "" },
+        { platform: "youtube", label: "YouTube", url: "https://youtu.be/FYD8K9DAIes" },
+        { platform: "youtube_music", label: "YouTube Music", url: "" }
+      ]
+    };
+
+    (() => {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      const config = RELEASE;
+      const allowedEvents = {spotify:"SpotifyClick",apple_music:"AppleMusicClick",soundcloud:"SoundCloudClick",youtube:"YouTubeClick",youtube_music:"YouTubeMusicClick"};
+      const marks = {spotify:"●",apple_music:"♪",soundcloud:"≈",youtube:"▶",youtube_music:"▶"};
+      const pixelId = String(config.pixelId || "").trim();
+      const pixelReady = /^\d{5,25}$/.test(pixelId);
+      const consentKey = "kilbo-measurement-consent-v1:" + pixelId;
+      const utms = {};
+      const query = new URLSearchParams(location.search);
+      // Send only standard campaign keys, not arbitrary query parameters.
+      for (const key of ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id"]) {
+        const value = query.get(key);
+        if (value && /^[a-zA-Z0-9_.~+ -]{1,120}$/.test(value)) utms[key] = value;
+      }
+      let consent = null;
+      let initialized = false;
+      let pixelStarted = false;
+      try { consent = localStorage.getItem(consentKey); } catch (_) {}
+      const hosts = {
+        spotify:["open.spotify.com"],apple_music:["music.apple.com"],
+        soundcloud:["soundcloud.com","on.soundcloud.com"],youtube:["www.youtube.com","youtu.be","youtube.com"],youtube_music:["music.youtube.com","www.youtube.com","youtu.be","youtube.com"]
+      };
+      function streamUrl(stream) {
+        try {
+          const u = new URL(stream.url);
+          if (u.protocol === "https:" && hosts[stream.platform]?.includes(u.hostname)) return u.href;
+        } catch (_) {}
+        return "";
+      }
+      function event(name, extra = {}) {
+        if (!pixelReady || consent !== "yes" || !pixelStarted || typeof window.fbq !== "function") return;
+        try { window.fbq("trackCustom", name, {release_slug:config.slug,artist:config.artist,...utms,...extra}); } catch (_) {}
+      }
+      function loadPixel() {
+        if(!pixelReady || pixelStarted || consent !== "yes") return;
+        // Standard Meta queue loader; nothing is requested until opt-in.
+        if (!window.fbq) {
+          const fbq = window.fbq = function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments)};
+          window._fbq=fbq;fbq.push=fbq;fbq.loaded=true;fbq.version="2.0";fbq.queue=[];
+          const script=document.createElement("script");script.async=true;script.src="https://connect.facebook.net/en_US/fbevents.js";document.head.append(script);
+        }
+        window.fbq("consent","grant");
+        if (!initialized) { window.fbq("init",pixelId); initialized=true; }
+        pixelStarted=true;
+        window.fbq("track","PageView");
+        event("ReleaseView");
+      }
+      function updateConsent(value) {
+        consent=value;
+        try { localStorage.setItem(consentKey,value); } catch (_) {}
+        if (value==="yes") loadPixel();
+        else if(pixelStarted) { try{window.fbq("consent","revoke")}catch(_){} pixelStarted=false; }
+        $("consent").hidden=true;
+      }
+      document.title = config.title + " — " + config.artist;
+      $("artist").textContent = config.artist;
+      $("song-title").textContent = config.title;
+      $("subtitle").textContent = config.subtitle;
+      $("copyright").textContent = "© " + config.artist;
+      if(config.artwork){
+        const image = $("artwork");
+        image.alt = config.title + " cover artwork";
+        image.onload = () => { image.hidden = false; $("art-placeholder").hidden = true; };
+        image.onerror = () => { image.hidden = true; $("art-placeholder").hidden = false; };
+        image.src = config.artwork;
+      }
+      const configured = config.streams.filter(stream=>streamUrl(stream));
+      // Placeholder buttons are visible only before any platform is configured.
+      for (const stream of (configured.length ? configured : config.streams)) {
+        const url=streamUrl(stream);
+        const link=document.createElement("a");
+        link.className="service"+(stream.primary?" primary":"");
+        if(url){link.href=url;link.target="_blank";link.rel="noopener noreferrer";}
+        else{link.setAttribute("aria-disabled","true");link.title="Add this service's release URL in RELEASE.";}
+        const label=document.createElement("span");label.className="service-label";
+        const mark=document.createElement("span");mark.className="service-mark";mark.setAttribute("aria-hidden","true");mark.textContent=marks[stream.platform]||"♪";
+        const name=document.createElement("span");name.textContent=stream.label;
+        const arrow=document.createElement("span");arrow.className="service-arrow";arrow.setAttribute("aria-hidden","true");arrow.textContent="↗";
+        label.append(mark,name);link.append(label,arrow);
+        if(url && allowedEvents[stream.platform]) link.addEventListener("click",()=>event(allowedEvents[stream.platform],{platform:stream.platform}));
+        $("services").append(link);
+      }
+      if(config.audioPreview){
+        $("audio").src=config.audioPreview;$("preview").hidden=false;
+        let previewTracked=false;
+        $("audio").addEventListener("play",()=>{if(!previewTracked && consent==="yes"){event("PreviewPlay");previewTracked=true;}});
+      }
+      if(config.privacyUrl){$("privacy-link").href=config.privacyUrl;$("privacy-link").hidden=false;}
+      if(pixelReady){
+        $("privacy-settings").hidden=false;
+        $("privacy-settings").addEventListener("click",()=>{$("consent").hidden=false});
+        $("accept").addEventListener("click",()=>updateConsent("yes"));
+        $("reject").addEventListener("click",()=>updateConsent("no"));
+        if(consent==="yes") loadPixel();
+        else if(consent!=="no") $("consent").hidden=false;
+      }
+    })();
+  </script>
+</body>
+</html>
