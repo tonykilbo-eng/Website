@@ -140,15 +140,18 @@
         try { window.fbq("trackCustom", name, {release_slug:config.slug,artist:config.artist,...utms,...extra}); } catch (_) {}
       }
       function loadPixel() {
-        if(!pixelReady || pixelStarted || consent !== "yes") return;
-        // Standard Meta queue loader; nothing is requested until opt-in.
-        if (!window.fbq) {
-          const fbq = window.fbq = function(){fbq.callMethod?fbq.callMethod.apply(fbq,arguments):fbq.queue.push(arguments)};
-          window._fbq=fbq;fbq.push=fbq;fbq.loaded=true;fbq.version="2.0";fbq.queue=[];
-          const script=document.createElement("script");script.async=true;script.src="https://connect.facebook.net/en_US/fbevents.js";document.head.append(script);
-        }
-        window.fbq("consent","grant");
+        if (!pixelReady || pixelStarted || consent !== "yes") return;
+        // Meta's base loader, invoked only after affirmative visitor consent.
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window,document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
         if (!initialized) { window.fbq("init",pixelId); initialized=true; }
+        window.fbq("consent","grant");
         pixelStarted=true;
         window.fbq("track","PageView");
         event("ReleaseView");
