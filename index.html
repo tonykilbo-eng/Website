@@ -66,7 +66,10 @@ nav {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
 nav a {display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:550}
 nav a {background:#27193977;border:1px solid #ffffff55;border-radius:10px;min-height:50px}
 nav a:hover,.feature:hover {background:#392450dd;text-decoration:none}
-nav img {filter:brightness(0) invert(1)}
+footer {display:flex;justify-content:center;gap:8px}
+footer a {display:grid;place-items:center;width:44px;height:44px;opacity:.75}
+footer a:hover,footer a:focus-visible {opacity:1}
+nav img,footer img {filter:brightness(0) invert(1)}
 details {padding:12px 0}
 summary {list-style:none}
 summary::-webkit-details-marker {display:none}
@@ -116,10 +119,8 @@ button {background:#f3eafa;color:#281936;cursor:pointer;font-weight:600}
 <nav aria-label="Kilbo profiles">
 <a href="https://open.spotify.com/artist/2k4nlpOiZC9SdTYLOPj1cS?si=djGPf_Q0QoaxxuelUWvNUA" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/spotify.svg">Spotify</a>
 <a href="https://music.apple.com/us/artist/kilbo/1678841328" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/applemusic.svg">Apple Music</a>
-<a href="https://www.youtube.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg">YouTube</a>
-<a href="https://soundcloud.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/soundcloud.svg">SoundCloud</a>
 <a href="https://instagram.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg">Instagram</a>
-<a href="https://tiktok.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg">TikTok</a>
+<a href="https://www.youtube.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg">YouTube</a>
 </nav>
 <details>
 <summary>About</summary>
@@ -150,6 +151,10 @@ button {background:#f3eafa;color:#281936;cursor:pointer;font-weight:600}
                 <button type="submit" name="subscribe" class="submit-btn">Subscribe</button>
             </form>
 </section>
+<footer>
+<a aria-label="SoundCloud" href="https://soundcloud.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/soundcloud.svg"></a>
+<a aria-label="TikTok" href="https://tiktok.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg"></a>
+</footer>
 </main>
 </body>
 </html>
