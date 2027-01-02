@@ -63,26 +63,38 @@ small {color:#e3cfee;font-size:10px}
 strong {display:block;font-size:clamp(21px,5.7vw,30px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 14px;text-wrap:balance}
 .listen {font-size:14px;font-weight:600}
 nav {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-nav a,footer a {display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:550}
+nav a {display:flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:550}
 nav a {background:#27193977;border:1px solid #ffffff55;border-radius:10px;min-height:50px}
 nav a:hover,.feature:hover {background:#392450dd;text-decoration:none}
-nav img,footer img {filter:brightness(0) invert(1)}
+nav img {filter:brightness(0) invert(1)}
 details {padding:12px 0}
 summary {list-style:none}
 summary::-webkit-details-marker {display:none}
 summary:after {content:" +"}
-details[open] summary:after {content:" −"}
-article {text-align:left;margin:20px auto;line-height:1.65;display:flow-root}
-article img {width:34%;float:left;border-radius:10px;margin:5px 18px 8px 0}
+details:not(.release)[open] summary:after {content:" −"}
+article {text-align:left;margin:22px auto 8px;line-height:1.6;display:grid;gap:16px;grid-template-columns:32% 1fr;align-items:start}
+article img {width:100%;border-radius:10px}
+article p {margin:0}
+article p+p {margin-top:14px}
+@media(max-width:540px){
+  article {grid-template-columns:1fr;max-width:390px}
+  article img {width:150px;justify-self:center}
+}
+.release {padding:0}
+.release summary::after {content:none}
+.release[open] .listen::after {content:" ↑"}
+.release:not([open]) .listen::after {content:" ↓"}
+.choices {background:#170e28aa;border-radius:10px;margin-top:6px;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:2px;padding:3px;font-size:13px}
+.choices a {padding:12px 4px;font-weight:600}
 section {margin:28px 0 20px;padding:24px 0;border-block:1px solid #ffffff40}
 h2 {font-size:22px;letter-spacing:-.03em;margin:0}
 section p {font-size:15px;margin:6px auto 18px;text-wrap:balance}
-form,footer {display:flex;gap:10px;justify-content:center}
+form {display:flex;gap:10px;justify-content:center}
 input,button {font:inherit;padding:12px;border-radius:9px;border:1px solid #ffffff66}
 input {background:#190d2877;color:white;min-width:0;flex:1}
 input::placeholder {color:#ddd2e6}
 button {background:#f3eafa;color:#281936;cursor:pointer;font-weight:600}
-footer {gap:28px}
+
 @media(max-width:360px){form{flex-direction:column}nav a{font-size:13px;gap:6px}}
 </style>
 </head>
@@ -90,24 +102,33 @@ footer {gap:28px}
 <main>
 <h1><img src="kilbo-logo.png" alt="Kilbo"></h1>
 <p class="tag">Indie Electronic</p>
-<a class="feature" href="/how-im-meant-to-be/">
+<details class="release">
+<summary class="feature">
   <img src="/how-im-meant-to-be/cover.jpg" alt="">
-  <span><small>Featured single</small><strong>How I'm Meant to Be</strong><span class="listen">Listen now →</span></span>
-</a>
-<nav aria-label="Listen to Kilbo">
+  <span><small>Featured single</small><strong>How I'm Meant to Be</strong><span class="listen">Listen now</span></span>
+</summary>
+<div class="choices">
+<a href="https://open.spotify.com/track/6kJO2FlkA13YAeLga4d9Ii" target="_blank" rel="noopener">Spotify ↗</a>
+<a href="https://music.apple.com/us/album/how-im-meant-to-be/1895954616?i=6764898309" target="_blank" rel="noopener">Apple Music ↗</a>
+<a href="https://youtu.be/FYD8K9DAIes" target="_blank" rel="noopener">YouTube ↗</a>
+</div>
+</details>
+<nav aria-label="Kilbo profiles">
 <a href="https://open.spotify.com/artist/2k4nlpOiZC9SdTYLOPj1cS?si=djGPf_Q0QoaxxuelUWvNUA" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/spotify.svg">Spotify</a>
 <a href="https://music.apple.com/us/artist/kilbo/1678841328" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/applemusic.svg">Apple Music</a>
 <a href="https://www.youtube.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/youtube.svg">YouTube</a>
 <a href="https://soundcloud.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/soundcloud.svg">SoundCloud</a>
+<a href="https://instagram.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg">Instagram</a>
+<a href="https://tiktok.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg">TikTok</a>
 </nav>
 <details>
 <summary>About</summary>
 <article>
 <img src="Kilbo-Chill-Dance-Music-Artist.jpg" alt="Tony Kilbo" loading="lazy">
-<p>Kilbo is the independent music project of California-based artist and producer Tony Kilbo.</p>
+<div><p>Kilbo is the independent music project of California-based artist and producer Tony Kilbo.</p>
 <p>Drawing from indie pop, funk and melodic house, his music pairs guitar-driven grooves and warm synthesizers with personal songwriting.</p>
 <p>There’s often a little melancholy beneath the rhythm, even when the music is at its most upbeat.</p>
-</article>
+</div></article>
 </details>
 <a href="mailto:contact@kilbo.music">Contact</a>
 <section>
@@ -129,10 +150,6 @@ footer {gap:28px}
                 <button type="submit" name="subscribe" class="submit-btn">Subscribe</button>
             </form>
 </section>
-<footer>
-<a href="https://instagram.com/kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/instagram.svg">Instagram</a>
-<a href="https://tiktok.com/@kilbomusic" target="_blank" rel="noopener"><img width="19" height="19" alt="" src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/tiktok.svg">TikTok</a>
-</footer>
 </main>
 </body>
 </html>
